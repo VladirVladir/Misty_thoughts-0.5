@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Мысли и шалости" />
+  <meta name="application-name" content="Мысли и шалости" />
+  <meta name="theme-color" id="metaThemeColor" content="#d6dfec" />
+  <title>Мысли и шалости v2</title>
+  <link rel="icon" id="dynamicFavicon" type="image/png" />
+  <link rel="apple-touch-icon" id="dynamicAppleIcon" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body data-mode="day" data-theme="morning">
+  <canvas id="mistCanvas"></canvas>
+  <div id="stickerOverlay"></div>
+
+  <!-- Верхняя двухстрочная панель -->
+  <header class="top-header">
+    <div class="top-row-1">
+      <div class="spaces-strip" id="spacesStrip"></div>
+      <div class="top-right-actions">
+        <button type="button" class="glass-circle-btn" id="openHelpCircleBtn" aria-label="Подсказка по режиму">?</button>
+        <button type="button" class="glass-circle-btn" id="openSettingsBtn" aria-label="Настройки">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="top-row-2">
+      <div class="world-cloud-pill" id="worldCloudPill">
+        <span class="world-prefix" id="worldPrefix" style="display: none;">Каждый раз когда я</span>
+        <span class="world-title-text" id="worldTitleText">Пространство 1</span>
+        <span class="world-edit-pencil" id="worldEditPencil" style="display: none;" aria-hidden="true">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20h9"></path>
+            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+          </svg>
+        </span>
+        <span class="world-count-badge" id="worldCountBadge" style="display: none;">0</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Нижняя панель действий -->
+  <div class="bottom-bar">
+    <button type="button" class="main-plus-btn" id="mainPlusBtn" aria-label="Добавить">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+        <line x1="12" y1="5" x2="12" y2="19"></line>
+        <line x1="5" y1="12" x2="19" y2="12"></line>
+      </svg>
+    </button>
+    <button type="button" class="mode-toggle-circle" id="modeToggleBtn" aria-label="Переключить День и Ночь">
+      <svg id="sunIconSvg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="4.5"></circle>
+        <line x1="12" y1="2.5" x2="12" y2="4.5"></line>
+        <line x1="12" y1="19.5" x2="12" y2="21.5"></line>
+        <line x1="4.9" y1="4.9" x2="6.3" y2="6.3"></line>
+        <line x1="17.7" y1="17.7" x2="19.1" y2="19.1"></line>
+        <line x1="2.5" y1="12" x2="4.5" y2="12"></line>
+        <line x1="19.5" y1="12" x2="21.5" y2="12"></line>
+        <line x1="4.9" y1="19.1" x2="6.3" y2="17.7"></line>
+        <line x1="17.7" y1="6.3" x2="19.1" y2="4.9"></line>
+      </svg>
+      <svg id="moonIconSvg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+      </svg>
+    </button>
+  </div>
+
+  <div class="toast-pill" id="toastPill"></div>
+
+  <!-- Создание / редактирование мысли (День) -->
+  <div class="modal-backdrop" id="thoughtFormModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title" id="thoughtFormHeading">Новая мысль</div>
+        <button type="button" class="close-x" id="closeThoughtFormModal">&times;</button>
+      </div>
+      <label class="field-label">Образ или стикер</label>
+      <div class="cat-tabs" id="dayCatTabs"></div>
+      <div class="sticker-grid" id="dayStickerGrid"></div>
+
+      <label class="field-label" for="customEmojiInput">Или свой смайлик с клавиатуры</label>
+      <input type="text" class="text-input" id="customEmojiInput" maxlength="4" placeholder="Например: 🌱 или 🌸" />
+
+      <label class="field-label" for="thoughtTitleInput">Короткое название</label>
+      <input type="text" class="text-input" id="thoughtTitleInput" maxlength="48" placeholder="О чём эта мысль?" />
+
+      <label class="field-label" for="thoughtNoteInput">Подробная заметка</label>
+      <textarea class="textarea-input" id="thoughtNoteInput" placeholder="Запишите детали, если хочется..."></textarea>
+
+      <button type="button" class="primary-btn" id="saveThoughtBtn">Поселить в тумане</button>
+    </div>
+  </div>
+
+  <!-- Карточка просмотра мысли (День) -->
+  <div class="modal-backdrop" id="thoughtViewModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title">Мысль в тумане</div>
+        <button type="button" class="close-x" id="closeThoughtViewModal">&times;</button>
+      </div>
+      <div class="view-hero">
+        <div class="view-icon-circle" id="viewThoughtIcon"></div>
+        <div class="modal-title" id="viewThoughtTitle">Без названия</div>
+        <div class="view-age-badge" id="viewThoughtAge" style="display: none;"></div>
+        <div class="view-note-box" id="viewThoughtNote" style="display: none;"></div>
+      </div>
+      <div class="btn-row-3">
+        <button type="button" class="primary-btn" id="enterWorldBtn" style="padding: 11px 8px; font-size: 13.5px;">Войти в мир</button>
+        <button type="button" class="soft-btn" id="editThoughtBtn">Изменить</button>
+        <button type="button" class="soft-btn danger" id="dissolveThoughtBtn">Развеять</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Создание / переименование ночного мира привычки -->
+  <div class="modal-backdrop" id="nightWorldModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title" id="nightWorldModalTitle">Новый мир привычки</div>
+        <button type="button" class="close-x" id="closeNightWorldModal">&times;</button>
+      </div>
+      <label class="field-label" for="nightHabitInput">Каждый раз когда я…</label>
+      <input type="text" class="text-input" id="nightHabitInput" maxlength="46" placeholder="тревожусь / трачу лишнее..." />
+      <div class="chips-wrap" id="nightHabitChips"></div>
+      <button type="button" class="primary-btn" id="saveNightWorldBtn">Сохранить мир</button>
+    </div>
+  </div>
+
+  <!-- Карточка просмотра шалости (Ночь) -->
+  <div class="modal-backdrop" id="impViewModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title">Шалость в тумане</div>
+        <button type="button" class="close-x" id="closeImpViewModal">&times;</button>
+      </div>
+      <div class="view-hero">
+        <div class="view-icon-circle" id="viewImpIcon"></div>
+        <div style="font-size: 14px; font-weight: 700; color: var(--text-muted);" id="viewImpTime">Появилась в 12:00</div>
+      </div>
+      <button type="button" class="soft-btn danger" id="dissolveImpBtn" style="margin-top: 8px;">Развеять</button>
+    </div>
+  </div>
+
+  <!-- Переименование дневного мира -->
+  <div class="modal-backdrop" id="renameDayModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title">Название мира</div>
+        <button type="button" class="close-x" id="closeRenameDayModal">&times;</button>
+      </div>
+      <label class="field-label" for="renameDayInput">Введите название</label>
+      <input type="text" class="text-input" id="renameDayInput" maxlength="44" />
+      <button type="button" class="primary-btn" id="saveRenameDayBtn">Сохранить</button>
+    </div>
+  </div>
+
+  <!-- Настройки / Магазин / Подсказки -->
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="modal-card">
+      <div class="modal-header" style="margin-bottom: 10px;">
+        <div class="modal-title" id="settingsModalTitle">Мысли и шалости</div>
+        <button type="button" class="close-x" id="closeSettingsModal">&times;</button>
+      </div>
+
+      <div class="settings-tabs">
+        <button type="button" class="settings-tab-btn active" id="tabSettingsBtn">Настройки</button>
+        <button type="button" class="settings-tab-btn" id="tabShopBtn">Магазин</button>
+        <button type="button" class="settings-tab-btn" id="tabHintsBtn">Подсказки</button>
+      </div>
+
+      <!-- Вкладка: Настройки -->
+      <div id="settingsPane">
+        <div class="setting-group" id="newDaySection" style="display: none;">
+          <button type="button" class="new-day-btn" id="newDayBtn">
+            <span>✦</span>
+            <span>Начать новый день</span>
+          </button>
+          <div class="btn-row-2" id="newDayConfirmRow" style="display: none;">
+            <button type="button" class="soft-btn" id="newDayCurrentBtn">В этом мире</button>
+            <button type="button" class="soft-btn danger" id="newDayAllBtn">Во всех мирах</button>
+          </div>
+          <button type="button" class="soft-btn calendar-open-btn" id="openCalendarBtn">
+            <span>📅</span>
+            <span>Календарь</span>
+          </button>
+        </div>
+
+        <div class="setting-group">
+          <span class="field-label">Оттенок тумана</span>
+          <div class="theme-selector" id="themeSelector"></div>
+        </div>
+
+        <div class="setting-group">
+          <div class="toggle-row" id="soundToggleRow">
+            <span style="font-size: 14px; font-weight: 600;">Звуки АСМР</span>
+            <div class="toggle-pill on" id="soundTogglePill"></div>
+          </div>
+        </div>
+
+        <div class="setting-group" style="margin-bottom: 0;">
+          <span class="field-label">Управление пространством</span>
+          <div class="btn-row-2" style="margin-top: 0;">
+            <button type="button" class="soft-btn" id="renameCurrentSpaceBtn">Переименовать</button>
+            <button type="button" class="soft-btn danger" id="deleteCurrentSpaceBtn">Удалить мир</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Вкладка: Магазин (тест) -->
+      <div id="shopPane" style="display: none;">
+        <div class="shop-test-banner">
+          <span>🧪</span>
+          <span>Тестовый режим • Все платные паки открыты бесплатно</span>
+        </div>
+
+        <div class="shop-packs-stack">
+          <!-- Локация: Живой Газон -->
+          <div class="shop-pack-card lawn-card">
+            <div class="shop-pack-top">
+              <div class="shop-pack-icon">
+                <svg width="34" height="34" viewBox="0 0 40 40">
+                  <path d="M11 16 Q20 21 29 16 L23 23 L22 31 H18 L17 23 Z" fill="#ffbe55" stroke="#d99326" stroke-width="1.2"/>
+                  <circle cx="13" cy="12" r="3" fill="#ff9ec9"/>
+                  <circle cx="27" cy="11" r="3" fill="#8fd3f5"/>
+                </svg>
+              </div>
+              <div>
+                <div class="shop-pack-title">Локация «Живой Газон»</div>
+                <div class="shop-pack-sub">Дневной и ночной газон с обитателями</div>
+                <span class="shop-price-pill">50 ₽ • Бесплатно в тесте</span>
+              </div>
+            </div>
+            <ul class="shop-perks-list">
+              <li>Если не уходить с экрана, на газоне сами растут цветы, ромашки и грибы</li>
+              <li>Прилетают чиби-птички, бегают зайчата, ёжики и божьи коровки</li>
+              <li>Ночной газон: светящиеся грибочки, папоротник и ночные фиалки, чиби-совушки, летучие мышки, светлячки и ночные мотыльки + 12 стикеров</li>
+            </ul>
+            <div id="lawnClaimBox">
+              <button type="button" class="primary-btn" id="claimLawnPackBtn">Открыть бесплатно (50 ₽)</button>
+            </div>
+            <div class="shop-active-controls" id="lawnActiveBox" style="display: none;">
+              <div class="shop-claimed-badge">Локация получена ✓</div>
+              <div class="toggle-row" id="lawnActiveToggleRow">
+                <span style="font-size: 14px; font-weight: 600;">Режим Газона</span>
+                <div class="toggle-pill on" id="lawnActiveTogglePill"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Пак: For Girls Only -->
+          <div class="shop-pack-card girls-card">
+            <div class="shop-pack-top">
+              <div class="shop-pack-icon">
+                <svg width="34" height="34" viewBox="0 0 40 40">
+                  <circle cx="20" cy="12" r="4.8" fill="#ffb7d5"/>
+                  <circle cx="27.5" cy="17.5" r="4.8" fill="#ffb7d5"/>
+                  <circle cx="24.5" cy="26" r="4.8" fill="#ffb7d5"/>
+                  <circle cx="15.5" cy="26" r="4.8" fill="#ffb7d5"/>
+                  <circle cx="12.5" cy="17.5" r="4.8" fill="#ffb7d5"/>
+                  <circle cx="20" cy="19.5" r="3.4" fill="#ff699f"/>
+                </svg>
+              </div>
+              <div>
+                <div class="shop-pack-title">For Girls Only</div>
+                <div class="shop-pack-sub">Нежность, сакура, банты и флирт</div>
+                <span class="shop-price-pill">50 ₽ • Бесплатно в тесте</span>
+              </div>
+            </div>
+            <ul class="shop-perks-list">
+              <li>Бантики на мыслях, розовые фоны «Сакура и шёлк» и «Розовый бархат»</li>
+              <li>16 эксклюзивных женственных стикеров + 4 особых ночных шалости + эксклюзивные анимации</li>
+              <li>Водоворот лепестков сакуры, фонтан сердечек с большим сердцем, обнимашки, флирт, корона и медитация</li>
+            </ul>
+            <div id="girlsClaimBox">
+              <button type="button" class="primary-btn" id="claimGirlsPackBtn">Открыть бесплатно (50 ₽)</button>
+            </div>
+            <div class="shop-active-controls" id="girlsActiveBox" style="display: none;">
+              <div class="shop-claimed-badge">Пак получен ✓</div>
+              <div class="toggle-row" id="girlsActiveToggleRow">
+                <span style="font-size: 14px; font-weight: 600;">Режим For Girls Only</span>
+                <div class="toggle-pill on" id="girlsActiveTogglePill"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Пак: Tiny Brutal Pack for Man -->
+          <div class="shop-pack-card brutal-card">
+            <div class="shop-pack-top">
+              <div class="shop-pack-icon">
+                <svg width="34" height="34" viewBox="0 0 40 40">
+                  <rect x="9" y="9" width="22" height="22" rx="3" fill="#e6edf5" stroke="#475b75" stroke-width="1.5"/>
+                  <polyline points="12,25 17,20 21,22 28,13" fill="none" stroke="#2f9e66" stroke-width="2.5" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div>
+                <div class="shop-pack-title">Tiny Brutal Pack for Man</div>
+                <div class="shop-pack-sub">Костюм, галстук, рок и графики</div>
+                <span class="shop-price-pill">50 ₽ • Бесплатно в тесте</span>
+              </div>
+            </div>
+            <ul class="shop-perks-list">
+              <li>Мысли и шалости носят деловой костюм с галстуком и суровые бровки</li>
+              <li>14 стикеров (графики, отчёты, руль, гитара, «коза 🤘», кофе)</li>
+              <li>10 анимаций: надевают тёмные очки, показывают «козу», трясут хаером, крутят руль и подбрасывают отчёты</li>
+            </ul>
+            <div id="brutalClaimBox">
+              <button type="button" class="primary-btn" id="claimBrutalPackBtn">Открыть бесплатно (50 ₽)</button>
+            </div>
+            <div class="shop-active-controls" id="brutalActiveBox" style="display: none;">
+              <div class="shop-claimed-badge">Пак получен ✓</div>
+              <div class="toggle-row" id="brutalActiveToggleRow">
+                <span style="font-size: 14px; font-weight: 600;">Режим Brutal Pack</span>
+                <div class="toggle-pill on" id="brutalActiveTogglePill"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Пак: Новый год -->
+          <div class="shop-pack-card">
+            <div class="shop-pack-top">
+              <div class="shop-pack-icon">
+                <svg width="34" height="34" viewBox="0 0 40 40">
+                  <polygon points="20,6 10,20 15,20 8,30 32,30 25,20 30,20" fill="#5eb37e" stroke="#3c8257" stroke-width="1.3" stroke-linejoin="round"/>
+                  <rect x="18" y="30" width="4" height="5" rx="1" fill="#9e7450"/>
+                  <circle cx="20" cy="6" r="2.2" fill="#ffd966"/>
+                </svg>
+              </div>
+              <div>
+                <div class="shop-pack-title">Тематический пак «Новый год»</div>
+                <div class="shop-pack-sub">Праздничное обновление тумана</div>
+                <span class="shop-price-pill">Бесплатно в тесте</span>
+              </div>
+            </div>
+            <ul class="shop-perks-list">
+              <li>+10 новогодних анимаций в общий пул, колпаки Санты и 12 стикеров</li>
+              <li>5 особых новогодних шалостей ночью + 2 снежных фона</li>
+            </ul>
+            <div id="shopClaimBox">
+              <button type="button" class="primary-btn" id="claimNyPackBtn">Получить бесплатно (Тест)</button>
+            </div>
+            <div class="shop-active-controls" id="shopActiveBox" style="display: none;">
+              <div class="shop-claimed-badge">Пак получен ✓</div>
+              <div class="toggle-row" id="nyActiveToggleRow">
+                <span style="font-size: 14px; font-weight: 600;">Новогодний режим</span>
+                <div class="toggle-pill on" id="nyActiveTogglePill"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Вкладка: Подсказки -->
+      <div id="hintsPane" style="display: none;">
+        <div class="hints-list">
+          <div class="hint-card">
+            <div class="hint-card-title">☀️ День и вложенные миры</div>
+            <div class="hint-card-text">Перетащите одну мысль на другую, чтобы поместить её внутрь, или откройте карточку и нажмите «Войти в мир».</div>
+          </div>
+          <div class="hint-card">
+            <div class="hint-card-title">👴 Старение мыслей без внимания</div>
+            <div class="hint-card-text">Если не заходить к мысли 1 день — у неё вырастут усики, через 2 дня — морщинки и белая бородка. Погладьте или откройте её, чтобы вернуть молодость.</div>
+          </div>
+          <div class="hint-card">
+            <div class="hint-card-title">🌙 Ночь, Новый день и Календарь</div>
+            <div class="hint-card-text">Нажмите на плашку с карандашиком ✎, чтобы задать привычку. Утром нажмите «✦ Начать новый день» — история сохранится в Календаре недели.</div>
+          </div>
+          <button type="button" class="soft-btn" id="replayOnboardBtn" style="margin-top: 4px;">Показать онбординг режима</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Окно недельного календаря -->
+  <div class="modal-backdrop" id="calendarModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title">Календарь недели</div>
+        <button type="button" class="close-x" id="closeCalendarModal">&times;</button>
+      </div>
+      <div class="week-strip" id="weekStrip"></div>
+      <div class="cal-summary-bar">
+        <span id="calDayLabel">Сегодня</span>
+        <span id="calWeekTotal">За неделю: 0</span>
+      </div>
+      <div id="calWorldsContainer"></div>
+    </div>
+  </div>
+
+  <!-- Онбординг текущего режима -->
+  <div class="modal-backdrop" id="onboardModal">
+    <div class="modal-card onboard-card">
+      <div class="onboard-visual" id="onboardVisual"></div>
+      <div class="onboard-badge" id="onboardBadge">Дневной мир</div>
+      <div class="onboard-title" id="onboardTitle">Это день — здесь живут мысли</div>
+      <div class="onboard-desc" id="onboardDesc"></div>
+      <button type="button" class="primary-btn" id="onboardNextBtn">Понятно</button>
+    </div>
+  </div>
+
+  <script src="./stickers.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
